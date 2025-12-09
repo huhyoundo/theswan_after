@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>더스완성형외과 | 수술 후 FAQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-light: #D4AF37;
+            --gold-dark: #B8960C;
+            --champagne: #F7E7CE;
+            --cream: #FFFEF7;
+            --charcoal: #2C2C2C;
+            --warm-gray: #6B6B6B;
+            --soft-beige: #F5F1EB;
+            --border-gold: rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 60px 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.05); opacity: 0.5; }
+        }
+
+        .logo-mark {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1rem;
+            color: var(--gold-light);
+            letter-spacing: 0.5em;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-divider span {
+            font-family: 'Cormorant Garamond', serif;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+        }
+
+        .hero-divider::before,
+        .hero-divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-intro p {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.1rem;
+            color: var(--warm-gray);
+            line-height: 2;
+        }
+
+        /* FAQ Cards */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .faq-card {
+            background: #fff;
+            border-radius: 2px;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .faq-card:nth-child(1) { animation-delay: 0.1s; }
+        .faq-card:nth-child(2) { animation-delay: 0.2s; }
+        .faq-card:nth-child(3) { animation-delay: 0.3s; }
+        .faq-card:nth-child(4) { animation-delay: 0.4s; }
+        .faq-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .faq-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold-light), var(--gold-dark));
+        }
+
+        .question-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .question-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-gold);
+            max-width: 100px;
+        }
+
+        .question-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .answer-content {
+            color: var(--warm-gray);
+            font-size: 0.95rem;
+            line-height: 2;
+        }
+
+        .answer-content p {
+            margin-bottom: 20px;
+        }
+
+        .answer-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: var(--soft-beige);
+            padding: 25px 30px;
+            margin-top: 25px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 2px;
+            height: 40px;
+            background: var(--gold-light);
+        }
+
+        .highlight-title {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 0.85rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .highlight-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 40px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .highlight-item::before {
+            content: '◆';
+            font-size: 0.5rem;
+            color: var(--gold-light);
+        }
+
+        /* Quote Style */
+        .doctor-quote {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 35px 40px;
+            margin-top: 25px;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .doctor-quote::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: var(--gold-light);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 25px;
+            line-height: 1;
+        }
+
+        .doctor-quote p {
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Noto Serif KR', serif;
+            font-size: 0.95rem;
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            padding-left: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--charcoal);
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #fff;
+            letter-spacing: 0.3em;
+            margin-bottom: 20px;
+        }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold-light);
+            margin: 0 auto 20px;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .faq-card {
+                padding: 35px 25px;
+            }
+            
+            .main-content {
+                padding: 50px 20px;
+            }
+
+            .highlight-list {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="logo-mark"></div>
+        <h1 class="hero-title">The Swan</h1>
+        <p class="hero-subtitle">PLASTIC SURGERY</p>
+        <div class="hero-divider">
+            <span>POST-OPERATIVE FAQ</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="section-intro">
+            <p>수술 후 회복 과정에 대한 궁금증을 해소해드립니다.<br>
+            더스완은 환자분들의 안전하고 아름다운 회복을 위해 함께합니다.</p>
+        </section>
+
+        <div class="faq-container">
+
+            <!-- Q1 -->
+            <article class="faq-card">
+                <div class="question-number">QUESTION 01</div>
+                <h2 class="question-title">붓기는 얼마나 지속되나요?</h2>
+                <div class="answer-content">
+                    <p>수술 후 2~3일째 붓기가 가장 심하며, 이후 점차 감소합니다. 눈꼬리 S.O 교정 및 뒤트임 수술의 경우 개인 체질에 따라 결막부종이 동반될 수 있습니다.</p>
+                    <p>실밥 제거(수술 후 7~10일)를 기점으로 붓기 회복 속도가 빨라지며, 아이스 찜질, 가벼운 산책, 고압산소 관리, 붓기 수액 등 사후 관리 여부에 따라 회복 기간이 달라집니다.</p>
+                    <p>잔붓기 소멸 및 자연스러운 라인 정착까지는 약 1~6개월이 소요됩니다.</p>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title">일상 복귀 기준</div>
+                        <div class="highlight-list">
+                            <span class="highlight-item">화장: 실밥 제거 후 2일 뒤</span>
+                            <span class="highlight-item">렌즈 및 피부 시술: 1~2개월 후</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Q2 -->
+            <article class="faq-card">
+                <div class="question-number">QUESTION 02</div>
+                <h2 class="question-title">흉터가 남나요?</h2>
+                <div class="answer-content">
+                    <p>흉터 회복 속도는 개인의 피부 재생력과 체질에 따라 차이가 있습니다. 재생 주사, 고압산소 치료, 재생 연고 및 흉터 연고 병행 시 흉터 완화에 효과적입니다.</p>
+                    <p>특히 눈썹하 S.O 수술의 경우 초기에는 붉은 기운의 흉터가 남아 있으나, 시간이 지나며 점차 옅어지고 7개월~1년에 걸쳐 안정화됩니다.</p>
+                </div>
+            </article>
+
+            <!-- Q3 -->
+            <article class="faq-card">
+                <div class="question-number">QUESTION 03</div>
+                <h2 class="question-title">수술 라인은 얼마나 유지되나요?</h2>
+                <div class="answer-content">
+                    <p>더스완의 수술법은 내부 프레임 교정을 기반으로 견고하고 정밀하게 집도하기 때문에 라인 유지력이 뛰어납니다.</p>
+                    
+                    <div class="doctor-quote">
+                        <p>내부 프레임 교정을 통해 견고하고 디테일하게 수술을 집도하기 때문에 유지력은 안정적인 편입니다.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Q4 -->
+            <article class="faq-card">
+                <div class="question-number">QUESTION 04</div>
+                <h2 class="question-title">일상(출근) 복귀는 언제 가능한가요?</h2>
+                <div class="answer-content">
+                    <p>마스크 착용 기준으로 수술 후 3~5일이면 외출이 가능하며, 중요한 일정이 있는 경우 7일 정도 여유를 두시는 것을 권장합니다.</p>
+                    <p>한쪽 수술 시에는 안대 착용으로 커버가 가능하며, 양쪽 수술 시에는 뿔테 안경이나 선글라스로 자연스럽게 가릴 수 있습니다.</p>
+                </div>
+            </article>
+
+            <!-- Q5 -->
+            <article class="faq-card">
+                <div class="question-number">QUESTION 05</div>
+                <h2 class="question-title">수술 후 통증이 심한가요?</h2>
+                <div class="answer-content">
+                    <p>수술 직후에는 약간의 뻐근함이 느껴질 수 있으나, 처방된 진통제 복용 시 일상생활에 큰 불편함은 없습니다.</p>
+                    <p>수술 후 2~3일간 소량의 출혈이 있을 수 있으며, 이는 정상적인 반응입니다. 거즈로 가볍게 닦아주시면 됩니다.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">THE SWAN</div>
+        <div class="footer-divider"></div>
+        <p class="footer-text">PLASTIC SURGERY CLINIC</p>
+    </footer>
+
+</body>
+</html>
